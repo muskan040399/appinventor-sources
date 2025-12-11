@@ -243,6 +243,17 @@ public class DropDownButton extends TextButton {
     if (item == null) {
       allItems.add(menu.addSeparator());
     } else {
+
+      // START OF NEW LOGIC FOR CUSTOM WIDGETS
+     if (item.getCustomWidget() != null) { 
+       menu.addWidget(item.getCustomWidget());
+       // itemsById mein null daalte hain kyunki yeh MenuItem nahi hai
+       // allItems mein widget add karte hain
+       allItems.add(item.getCustomWidget()); 
+       itemsById.put(item.getName(), null);
+       return; // Custom widget item add ho gaya.
+     }
+
       String content = item.caption;
       if (item.icon != null) {
         content = "<img src=\"" + item.icon.getUrl() + "\">&nbsp;" + content;

@@ -64,6 +64,9 @@ public class TopPanel extends Composite {
   @UiField protected DropDownItem deleteAccountItem;
   @UiField protected FlowPanel links;
 
+  //  LINE ADD: language search box declaration
+@UiField protected com.google.gwt.user.client.ui.TextBox languageSearchBox;
+
   final Ode ode = Ode.getInstance();
 
   interface Translations extends ClientBundle {
@@ -120,6 +123,11 @@ public class TopPanel extends Composite {
 
     // Language
     List<DropDownItem> languageItems = Lists.newArrayList();
+
+    // LINES ADD: Search box aur separator
+    languageItems.add(new DropDownItem("SearchBox", languageSearchBox)); // Search box as a widget item
+    languageItems.add(null); // Separator
+
     for (String localeName : LocaleInfo.getAvailableLocaleNames()) {
       if (!localeName.equals("default")) {
         languageItems.add(new DropDownItem(WIDGET_NAME_LANGUAGE, getDisplayName(localeName),

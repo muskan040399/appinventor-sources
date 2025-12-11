@@ -11,6 +11,7 @@ import com.google.gwt.user.client.ui.MenuBar;
 import com.google.gwt.user.client.ui.MenuItem;
 import com.google.gwt.user.client.ui.MenuItemSeparator;
 import com.google.gwt.user.client.ui.PopupPanel;
+import com.google.gwt.user.client.ui.Widget; //add line
 
 /**
  * Context menu widget implementation.
@@ -164,5 +165,17 @@ public final class ContextMenu {
   public void resetSelection() {
     menuBar.selectItem(null);
   }
+
+  public MenuItem addWidget(final Widget widget) { // <- METHOD ADD 
+     //  create MenuItem  by default constructor 
+     MenuItem item = new MenuItem(); 
+     
+     //  by using setWidget method insert custom Widget
+     item.setWidget(widget);
+     
+     //  add MenuItem to MenuBar 
+     menuBar.addItem(item);
+     return item; // MenuItem return 
+ }
 
 }
