@@ -21,6 +21,11 @@ public class DropDownItem {
   Image icon = null;
   boolean beta = false;
 
+ 
+  // New FIELD ADD 
+  boolean isSearchBox = false;
+ 
+
   @SuppressWarnings("unused")  // invoked by GWT
   public DropDownItem() {
   }
@@ -104,4 +109,12 @@ public class DropDownItem {
     return beta;
   }
 
+   //ADD GETTER & SETTER 
+  public void setIsSearchBox(boolean isSearchBox) {
+    this.isSearchBox = isSearchBox;
+  }
+
+  public boolean isSearchBox() {
+    return isSearchBox;
+  }
 }

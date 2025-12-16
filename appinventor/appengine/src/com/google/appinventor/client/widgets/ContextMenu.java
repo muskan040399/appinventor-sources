@@ -11,7 +11,7 @@ import com.google.gwt.user.client.ui.MenuBar;
 import com.google.gwt.user.client.ui.MenuItem;
 import com.google.gwt.user.client.ui.MenuItemSeparator;
 import com.google.gwt.user.client.ui.PopupPanel;
-
+import com.google.appinventor.client.widgets.DropDownItem; //  LINE ADD 
 /**
  * Context menu widget implementation.
  *
@@ -163,6 +163,14 @@ public final class ContextMenu {
 
   public void resetSelection() {
     menuBar.selectItem(null);
+  }
+
+   //new add line 
+  public void addLanguageSearchBox() {
+ // 1. Create a search box drop down item
+DropDownItem searchBoxItem = new DropDownItem();
+ searchBoxItem.setIsSearchBox(true); 
+searchBoxItem.setStyleName("ode-ContextMenuItem search");
   }
 
 }
